@@ -16,3 +16,12 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/imrankhawja512-max).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## Midnight Run
+
+A playable, neon-lit Harbor City street-racing game. Open `index.html` in a browser (or serve this directory with any static web server) and hit **Start Your Engine**.
+
+- Drive with **WASD** or **arrow keys**; hold **Space** for nitro.
+- Brake with **S** / **↓**. On mobile, use the on-screen steering and nitro controls.
+- Race four AI drivers over three laps, avoid contact, and save nitro for the straights.
+
