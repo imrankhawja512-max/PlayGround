@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a20" />
+  <title>PAHAD — Mountain Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="scene" aria-label="Pahadi raste par driving game"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pahad home"><span class="brand-mark">▲</span><span>PAHAD<span class="brand-sub">MOUNTAIN DRIVE</span></span></a>
+      <div class="route-pill"><span class="live-dot"></span><span>HIMALAYAN HIGHWAY</span><i></i><b id="altitude">2,140 m</b></div>
+      <button class="icon-btn pause-btn" id="pauseBtn" aria-label="Pause game"><span class="pause-icon">Ⅱ</span></button>
+    </header>
+
+    <section class="drive-stats" aria-live="polite">
+      <div class="stat-chip"><span class="stat-icon">⌁</span><span><small>TRIP DISTANCE</small><b id="distance">00.0 <em>km</em></b></span></div>
+      <div class="stat-chip weather-chip"><span class="weather-icon">☀</span><span><small>WEATHER</small><b>Clear <em>· 18°</em></b></span></div>
+    </section>
+
+    <div class="road-hint" id="roadHint"><span class="hint-arrow">↗</span><span>UPCOMING <b>HAIRPIN TURN</b></span><i class="hint-meter"><u></u></i><small>240 m</small></div>
+
+    <div class="rear-mirror"><div class="mirror-shine"></div><span>REAR VIEW</span></div>
+    <div class="windshield-glint"></div>
+
+    <aside class="speed-panel">
+      <div class="gear-row"><span>GEAR</span><b id="gear">D</b><span class="gear-mode">SPORT</span></div>
+      <div class="speed-number"><strong id="speed">00</strong><span>km/h</span></div>
+      <div class="speed-gauge"><div class="gauge-track"></div><div class="gauge-ticks"></div><div class="gauge-needle" id="needle"></div><div class="gauge-hub"></div></div>
+      <div class="speed-label">SPEED</div>
+      <div class="dash-bottom"><span>RPM <b id="rpm">1.2</b></span><span class="engine-dot"></span><span>⛽ <b>74%</b></span></div>
+    </aside>
+
+    <div class="steer-label"><span class="steer-dot"></span>COCKPIT VIEW <i>•</i> MANUAL DRIVE</div>
+
+    <div class="controls-help" id="controlsHelp"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><i></i><kbd>SPACE</kbd><span>HANDBRAKE</span></div>
+
+    <div class="touch-controls" aria-label="Touch driving controls">
+      <button class="touch-btn steer-left" data-control="left" aria-label="Steer left">‹</button>
+      <button class="touch-btn brake" data-control="brake" aria-label="Brake">▼</button>
+      <button class="touch-btn steer-right" data-control="right" aria-label="Steer right">›</button>
+      <button class="touch-btn gas" data-control="gas" aria-label="Accelerate">▲</button>
+    </div>
+
+    <div class="toast" id="toast">Aaram se — curve aage hai</div>
+
+    <section class="start-screen" id="startScreen">
+      <div class="start-card">
+        <div class="eyebrow"><span></span> YOUR ROAD. YOUR RHYTHM.</div>
+        <h1>Take the<br><em>high road.</em></h1>
+        <p>Engine start karo. Pahadon ki hawa mehsoos karo.<br class="desktop-only"> Har mod par nazar, har drive tumhari.</p>
+        <button class="start-btn" id="startBtn"><span>DRIVE NOW</span><b>↗</b></button>
+        <div class="start-foot"><span class="mini-wheel">◉</span> COCKPIT CAM <i>·</i> ENDLESS MOUNTAIN ROAD</div>
+      </div>
+      <div class="start-bottom"><span>HIMACHAL PRADESH, INDIA</span><span>01 — 06 <i></i> SIMULATION</span></div>
+    </section>
+
+    <section class="pause-screen hidden" id="pauseScreen">
+      <div class="pause-card"><div class="eyebrow"><span></span> TAKING A BREATHER</div><h2>Drive paused.</h2><p>Pahadon ko ek pal dekh lo.</p><button id="resumeBtn" class="start-btn"><span>RESUME DRIVE</span><b>↗</b></button><button id="restartBtn" class="text-btn">RESTART DRIVE</button></div>
+    </section>
+
+    <section class="crash-screen hidden" id="crashScreen">
+      <div class="crash-card"><div class="eyebrow"><span class="amber"></span> OFF THE ROAD</div><h2>Easy does it.</h2><p>Gaadi ko road par wapas lao aur phir se chalo.</p><button id="retryBtn" class="start-btn"><span>DRIVE AGAIN</span><b>↗</b></button></div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
